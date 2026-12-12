@@ -116,7 +116,7 @@ CREATE TABLE reception(
 	reception_id BIGINT GENERATED ALWAYS AS IDENTITY,
 	order_id BIGINT NOT NULL,
 	employee_id BIGINT NOT NULL,
-	date DATE NOT NULL,
+	date DATE NOT NULL DEFAULT CURRENT_DATE,
 	CONSTRAINT pk_reception PRIMARY KEY(reception_id),
 	CONSTRAINT uq_reception UNIQUE (order_id),
 	CONSTRAINT ck_reception_date CHECK (date <= CURRENT_DATE),
